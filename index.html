@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>⏰ Clock Time – Grade 1 Math</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+            padding: 16px;
+            background: linear-gradient(145deg, #fdf6e3 0%, #f5d6b3 100%);
+            transition: background 0.8s ease;
+        }
+
+        body.theme-1 {
+            background: linear-gradient(145deg, #fdf6e3 0%, #f5d6b3 100%);
+        }
+        body.theme-2 {
+            background: linear-gradient(145deg, #e0f2fe 0%, #bae6fd 100%);
+        }
+        body.theme-3 {
+            background: linear-gradient(145deg, #f0fdf4 0%, #bbf7d0 100%);
+        }
+        body.theme-4 {
+            background: linear-gradient(145deg, #faf5ff 0%, #e9d5ff 100%);
+        }
+        body.theme-5 {
+            background: linear-gradient(145deg, #fef3c7 0%, #fde68a 100%);
+        }
+        body.theme-6 {
+            background: linear-gradient(145deg, #ecfdf5 0%, #a7f3d0 100%);
+        }
+        body.theme-7 {
+            background: linear-gradient(145deg, #fdf2f8 0%, #fbcfe8 100%);
+        }
+        body.theme-8 {
+            background: linear-gradient(145deg, #fffbeb 0%, #fde047 100%);
+        }
+
+        .game-card {
+            max-width: 850px;
+            width: 100%;
+            background: rgba(255, 248, 235, 0.92);
+            backdrop-filter: blur(4px);
+            border-radius: 80px 80px 60px 60px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 8px 16px rgba(0, 0, 0, 0.08);
+            padding: 30px 25px 40px;
+            text-align: center;
+            border: 4px solid rgba(255, 255, 255, 0.6);
+            transition: all 0.8s ease;
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            letter-spacing: 2px;
+            color: #4b2e1b;
+            text-shadow: 4px 4px 0 rgba(247, 213, 154, 0.6);
+            margin-top: -10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        h1 span {
+            background: rgba(252, 227, 177, 0.8);
+            padding: 6px 18px;
+            border-radius: 60px;
+            font-size: 1.8rem;
+            box-shadow: inset 0 -4px 0 rgba(194, 154, 107, 0.4);
+        }
+
+        .badge-olympiad {
+            background: #f59e0b;
+            color: white;
+            padding: 4px 18px;
+            border-radius: 40px;
+            font-size: 1rem;
+            font-weight: bold;
+            margin-left: 8px;
+            box-shadow: 0 4px 0 #b45309;
+        }
+
+        .score-card {
+            background: rgba(255, 251, 240, 0.9);
+            border-radius: 60px;
+            padding: 12px 20px;
+            margin: 10px 0 15px;
+            border: 3px solid rgba(219, 161, 109, 0.6);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .score-item {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #4b2e1b;
+            background: rgba(248, 227, 194, 0.7);
+            padding: 4px 18px;
+            border-radius: 40px;
+        }
+        .score-item span {
+            color: #c0392b;
+            font-size: 1.8rem;
+        }
+        .stars-display {
+            font-size: 1.3rem;
+            letter-spacing: 1px;
+            min-width: 190px;
+        }
+
+        .question-area {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #2d1c0e;
+            background: rgba(254, 238, 214, 0.8);
+            padding: 25px 15px;
+            border-radius: 90px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            min-height: 320px;
+            border: 3px solid rgba(219, 170, 107, 0.6);
+        }
+
+        .question-text {
+            font-size: 1.8rem;
+            color: #4b2e1b;
+            padding: 8px 20px;
+            background: rgba(252, 234, 207, 0.6);
+            border-radius: 40px;
+            border: 2px solid rgba(219, 161, 109, 0.4);
+            width: 100%;
+        }
+
+        .clock-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 60px;
+            border: 3px solid rgba(219, 161, 109, 0.3);
+            width: 100%;
+            max-width: 350px;
+        }
+
+        .clock-svg {
+            width: 220px;
+            height: 220px;
+            max-width: 100%;
+        }
+
+        .clock-labels {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            padding: 6px 15px 2px 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #4b2e1b;
+            background: rgba(252, 234, 207, 0.4);
+            border-radius: 30px;
+            margin-top: 4px;
+        }
+        .clock-labels .label-left {
+            text-align: left;
+        }
+        .clock-labels .label-right {
+            text-align: right;
+        }
+        .clock-labels .label-center {
+            text-align: center;
+            font-size: 0.8rem;
+            opacity: 0.7;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            width: 100%;
+            max-width: 500px;
+            margin: 5px auto 0;
+        }
+        .option-btn {
+            font-size: 2rem;
+            font-weight: 700;
+            padding: 16px 20px;
+            border-radius: 50px;
+            border: 4px solid rgba(219, 161, 109, 0.7);
+            background: rgba(255, 251, 240, 0.9);
+            color: #4b2e1b;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            box-shadow: 0 6px 0 rgba(179, 135, 75, 0.3), 0 4px 10px rgba(0, 0, 0, 0.06);
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-height: 60px;
+        }
+        .option-btn:hover:not(:disabled) {
+            transform: scale(1.03);
+            background: rgba(252, 234, 207, 0.9);
+        }
+        .option-btn:active:not(:disabled) {
+            transform: translateY(6px);
+            box-shadow: 0 0px 0 rgba(179, 135, 75, 0.3);
+        }
+        .option-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .option-btn.correct {
+            background: #d4edda;
+            border-color: #28a745;
+            box-shadow: 0 6px 0 #1e7e34;
+            animation: pop 0.3s ease;
+        }
+        .option-btn.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+            box-shadow: 0 6px 0 #bd2130;
+            animation: shake 0.4s ease;
+        }
+        .option-btn .option-label {
+            font-size: 1.2rem;
+            opacity: 0.6;
+            font-weight: 400;
+            margin-right: 4px;
+        }
+
+        @keyframes pop {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        @keyframes shake {
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+            25% {
+                transform: translateX(-8px);
+            }
+            75% {
+                transform: translateX(8px);
+            }
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 15px 0 5px;
+        }
+        .btn {
+            background: rgba(251, 222, 164, 0.9);
+            border: none;
+            border-radius: 80px;
+            padding: 14px 32px;
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: #3a2512;
+            box-shadow: 0 8px 0 rgba(179, 135, 75, 0.4), 0 8px 12px rgba(0, 0, 0, 0.08);
+            cursor: pointer;
+            transition: all 0.06s linear;
+            border: 3px solid rgba(234, 193, 137, 0.7);
+            letter-spacing: 1px;
+            font-family: inherit;
+        }
+        .btn:active {
+            transform: translateY(8px);
+            box-shadow: 0 0px 0 rgba(179, 135, 75, 0.4);
+        }
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 8px 0 rgba(179, 135, 75, 0.4);
+        }
+        .btn-secondary {
+            background: rgba(247, 201, 176, 0.9);
+            box-shadow: 0 8px 0 rgba(181, 130, 98, 0.4);
+            border-color: rgba(219, 165, 132, 0.7);
+            color: #462b17;
+        }
+        .btn-success {
+            background: rgba(170, 214, 199, 0.9);
+            box-shadow: 0 8px 0 rgba(97, 153, 138, 0.4);
+            border-color: rgba(127, 183, 167, 0.7);
+            color: #134235;
+        }
+
+        .feedback {
+            min-height: 60px;
+            font-size: 1.6rem;
+            margin: 14px 0 8px;
+            padding: 10px 16px;
+            background: rgba(241, 226, 203, 0.8);
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: 3px solid rgba(219, 161, 109, 0.5);
+            flex-wrap: wrap;
+        }
+        .feedback.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        .feedback.wrong {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        .feedback.complete {
+            background: #fff3cd;
+            border-color: #ffc107;
+        }
+        .game-over-box {
+            padding: 10px 20px;
+            background: #fff3cd;
+            border-radius: 40px;
+            border: 3px solid #ffc107;
+        }
+        .theme-indicator {
+            font-size: 0.85rem;
+            color: #8a6d4b;
+            opacity: 0.5;
+            margin-top: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .game-card {
+                padding: 16px 10px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .question-text {
+                font-size: 1.4rem;
+                padding: 6px 14px;
+            }
+            .clock-svg {
+                width: 170px;
+                height: 170px;
+            }
+            .clock-container {
+                max-width: 280px;
+                padding: 10px 12px;
+            }
+            .clock-labels {
+                font-size: 0.7rem;
+                padding: 4px 10px 2px 10px;
+            }
+            .options-grid {
+                gap: 10px;
+            }
+            .option-btn {
+                font-size: 1.6rem;
+                padding: 12px 14px;
+                min-height: 50px;
+            }
+            .score-item {
+                font-size: 1.1rem;
+                padding: 2px 12px;
+            }
+            .stars-display {
+                font-size: 1rem;
+                min-width: 130px;
+            }
+            .btn {
+                padding: 10px 20px;
+                font-size: 1.3rem;
+            }
+            .feedback {
+                font-size: 1.3rem;
+                min-height: 50px;
+                padding: 8px 12px;
+            }
+        }
+        @media (max-width: 400px) {
+            .clock-svg {
+                width: 140px;
+                height: 140px;
+            }
+            .clock-container {
+                max-width: 220px;
+                padding: 8px 8px;
+            }
+            .option-btn {
+                font-size: 1.3rem;
+                padding: 10px 10px;
+                min-height: 44px;
+            }
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .clock-labels {
+                font-size: 0.6rem;
+                padding: 3px 6px 2px 6px;
+            }
+        }
+    </style>
+</head>
+<body class="theme-1">
+    <div class="game-card" role="main">
+        <h1>
+            ⏰ Clock <span>Time <span class="badge-olympiad">🕐 Grade 1</span></span>
+        </h1>
+
+        <div class="score-card">
+            <div class="score-item">📝 Q: <span id="questionCounter">1</span>/10</div>
+            <div class="score-item">✅ Score: <span id="scoreCounter">0</span></div>
+            <div class="stars-display" id="starsDisplay">☆☆☆☆☆☆☆☆☆☆</div>
+        </div>
+
+        <div class="question-area" id="questionDisplay">
+            <div class="question-text" id="questionText">What time is shown on the clock?</div>
+            <div class="clock-container">
+                <svg class="clock-svg" viewBox="0 0 240 240" id="clockSvg">
+                    <!-- Outer ring -->
+                    <circle cx="120" cy="120" r="108" fill="#fff8ee" stroke="#8B7355" stroke-width="5"/>
+                    <circle cx="120" cy="120" r="102" fill="#fef9f0" stroke="#dba16d" stroke-width="2"/>
+
+                    <!-- Hour marks -->
+                    <!-- 12, 3, 6, 9 - thick -->
+                    <g stroke="#4b2e1b" stroke-width="4">
+                        <line x1="120" y1="16" x2="120" y2="28"/>
+                        <line x1="120" y1="212" x2="120" y2="224"/>
+                        <line x1="16" y1="120" x2="28" y2="120"/>
+                        <line x1="212" y1="120" x2="224" y2="120"/>
+                    </g>
+                    <!-- Other hour marks - thin -->
+                    <g stroke="#4b2e1b" stroke-width="2">
+                        <line x1="62" y1="22" x2="70" y2="32"/>
+                        <line x1="62" y1="218" x2="70" y2="208"/>
+                        <line x1="178" y1="22" x2="170" y2="32"/>
+                        <line x1="178" y1="218" x2="170" y2="208"/>
+                        <line x1="22" y1="62" x2="32" y2="70"/>
+                        <line x1="218" y1="62" x2="208" y2="70"/>
+                        <line x1="22" y1="178" x2="32" y2="170"/>
+                        <line x1="218" y1="178" x2="208" y2="170"/>
+                    </g>
+
+                    <!-- Numbers - correctly positioned around the clock -->
+                    <g font-family="'Segoe UI','Comic Sans MS',sans-serif" font-size="18" font-weight="bold" fill="#4b2e1b" text-anchor="middle">
+                        <text x="120" y="39">12</text>
+                        <text x="162" y="50">1</text>
+                        <text x="194" y="82">2</text>
+                        <text x="205" y="125">3</text>
+                        <text x="194" y="167">4</text>
+                        <text x="162" y="199">5</text>
+                        <text x="120" y="211">6</text>
+                        <text x="78" y="199">7</text>
+                        <text x="46" y="167">8</text>
+                        <text x="35" y="125">9</text>
+                        <text x="46" y="82">10</text>
+                        <text x="78" y="50">11</text>
+                    </g>
+
+                    <!-- Hour hand -->
+                    <line x1="120" y1="120" x2="120" y2="70" stroke="#4b2e1b" stroke-width="6" stroke-linecap="round" id="hourHand"/>
+                    <!-- Minute hand -->
+                    <line x1="120" y1="120" x2="120" y2="48" stroke="#2d1c0e" stroke-width="4" stroke-linecap="round" id="minuteHand"/>
+                    <!-- Center dot -->
+                    <circle cx="120" cy="120" r="7" fill="#4b2e1b"/>
+                    <circle cx="120" cy="120" r="3" fill="#fef9f0"/>
+                </svg>
+            </div>
+            <div class="options-grid" id="optionsGrid">
+                <button class="option-btn" id="opt1" data-value="0"><span class="option-label">A.</span> <span class="option-content"></span></button>
+                <button class="option-btn" id="opt2" data-value="0"><span class="option-label">B.</span> <span class="option-content"></span></button>
+                <button class="option-btn" id="opt3" data-value="0"><span class="option-label">C.</span> <span class="option-content"></span></button>
+                <button class="option-btn" id="opt4" data-value="0"><span class="option-label">D.</span> <span class="option-content"></span></button>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn btn-secondary" id="nextBtn" disabled>⏩ Next</button>
+            <button class="btn btn-success" id="resetBtn" style="padding: 10px 28px; font-size: 1.2rem;">🔄 New Game</button>
+        </div>
+
+        <div class="feedback" id="feedbackArea">🕐 What time is shown on the clock? Choose the correct answer!</div>
+        <div class="theme-indicator" id="themeIndicator">🎨 Theme 1</div>
+    </div>
+
+    <script>
+        (function() {
+            // ----- THEMES -----
+            const themes = ['theme-1', 'theme-2', 'theme-3', 'theme-4', 'theme-5', 'theme-6', 'theme-7', 'theme-8'];
+            const themeNames = ['Warm Sunset', 'Ocean Breeze', 'Spring Garden', 'Lavender Dream', 'Peach Sorbet',
+                'Minty Fresh', 'Cotton Candy', 'Sunny Day'
+            ];
+
+            // ----- GAME STATE -----
+            const TOTAL_QUESTIONS = 10;
+            let currentQuestion = 0;
+            let score = 0;
+            let isAnswered = false;
+            let questions = [];
+
+            // DOM elements
+            const questionText = document.getElementById('questionText');
+            const clockSvg = document.getElementById('clockSvg');
+            const hourHand = document.getElementById('hourHand');
+            const minuteHand = document.getElementById('minuteHand');
+            const optBtns = [
+                document.getElementById('opt1'),
+                document.getElementById('opt2'),
+                document.getElementById('opt3'),
+                document.getElementById('opt4')
+            ];
+            const nextBtn = document.getElementById('nextBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const feedbackArea = document.getElementById('feedbackArea');
+            const questionCounter = document.getElementById('questionCounter');
+            const scoreCounter = document.getElementById('scoreCounter');
+            const starsDisplay = document.getElementById('starsDisplay');
+            const themeIndicator = document.getElementById('themeIndicator');
+
+            // Helper functions
+            function shuffle(arr) {
+                for (let i = arr.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [arr[i], arr[j]] = [arr[j], arr[i]];
+                }
+                return arr;
+            }
+
+            function applyRandomTheme() {
+                document.body.className = '';
+                const idx = Math.floor(Math.random() * themes.length);
+                document.body.classList.add(themes[idx]);
+                themeIndicator.textContent = `🎨 ${themeNames[idx]}`;
+            }
+
+            // ----- CLOCK DRAWING -----
+            function drawClock(hours, minutes) {
+                const h = hours % 12 || 12;
+                const m = minutes % 60;
+
+                const minuteAngle = m * 6;
+                const hourAngle = (h % 12) * 30 + m * 0.5;
+
+                const cx = 120,
+                    cy = 120;
+
+                const hourLen = 50;
+                const hourX = cx + hourLen * Math.sin((hourAngle * Math.PI) / 180);
+                const hourY = cy - hourLen * Math.cos((hourAngle * Math.PI) / 180);
+                hourHand.setAttribute('x1', cx);
+                hourHand.setAttribute('y1', cy);
+                hourHand.setAttribute('x2', hourX);
+                hourHand.setAttribute('y2', hourY);
+
+                const minLen = 72;
+                const minX = cx + minLen * Math.sin((minuteAngle * Math.PI) / 180);
+                const minY = cy - minLen * Math.cos((minuteAngle * Math.PI) / 180);
+                minuteHand.setAttribute('x1', cx);
+                minuteHand.setAttribute('y1', cy);
+                minuteHand.setAttribute('x2', minX);
+                minuteHand.setAttribute('y2', minY);
+            }
+
+            // ----- TIME FORMATTING -----
+            function formatTime(hours, minutes) {
+                const h = hours % 12 || 12;
+                const m = minutes.toString().padStart(2, '0');
+                return `${h}:${m}`;
+            }
+
+            // ----- GENERATE QUESTIONS -----
+            function generateAllQuestions() {
+                questions = [];
+                const usedTimes = [];
+
+                const hours = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+                const minutes = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
+
+                const timeSlots = [];
+                for (let h of hours) {
+                    for (let m of minutes) {
+                        timeSlots.push({ hours: h, minutes: m });
+                    }
+                }
+
+                shuffle(timeSlots);
+
+                for (let i = 0; i < TOTAL_QUESTIONS && i < timeSlots.length; i++) {
+                    const time = timeSlots[i];
+                    const correct = formatTime(time.hours, time.minutes);
+
+                    let wrongs = [];
+                    const attempts = [
+                        { hours: (time.hours % 12) + 1, minutes: time.minutes },
+                        { hours: time.hours, minutes: (time.minutes + 15) % 60 },
+                        { hours: time.hours, minutes: (time.minutes + 30) % 60 },
+                        { hours: (time.hours % 12) + 2, minutes: time.minutes },
+                        { hours: time.hours, minutes: (time.minutes + 45) % 60 },
+                        { hours: (time.hours % 12) + 1, minutes: (time.minutes + 30) % 60 },
+                    ];
+
+                    for (let w of attempts) {
+                        const wStr = formatTime(w.hours, w.minutes);
+                        if (wStr !== correct && !wrongs.includes(wStr)) {
+                            wrongs.push(wStr);
+                        }
+                        if (wrongs.length >= 3) break;
+                    }
+
+                    while (wrongs.length < 3) {
+                        const h = hours[Math.floor(Math.random() * hours.length)];
+                        const m = minutes[Math.floor(Math.random() * minutes.length)];
+                        const wStr = formatTime(h, m);
+                        if (wStr !== correct && !wrongs.includes(wStr)) {
+                            wrongs.push(wStr);
+                        }
+                    }
+
+                    const options = [correct, ...wrongs.slice(0, 3)];
+                    shuffle(options);
+
+                    questions.push({
+                        hours: time.hours,
+                        minutes: time.minutes,
+                        correct: correct,
+                        options: options,
+                        question: 'What time is shown on the clock?',
+                        typeName: 'Clock Time'
+                    });
+                }
+            }
+
+            // ----- RENDER -----
+            function renderQuestion() {
+                const q = questions[currentQuestion];
+                if (!q) return;
+
+                drawClock(q.hours, q.minutes);
+
+                for (let i = 0; i < 4; i++) {
+                    const btn = optBtns[i];
+                    const val = q.options[i] || '?';
+                    const span = btn.querySelector('.option-content');
+                    span.textContent = val;
+                    btn.dataset.value = val;
+                    btn.className = 'option-btn';
+                    btn.disabled = false;
+                }
+
+                questionCounter.textContent = currentQuestion + 1;
+                scoreCounter.textContent = score;
+                nextBtn.disabled = true;
+                isAnswered = false;
+                feedbackArea.className = 'feedback';
+                feedbackArea.innerHTML = '🕐 What time is shown on the clock? Choose the correct answer!';
+            }
+
+            // ----- STARS -----
+            function updateStars() {
+                starsDisplay.textContent = '⭐'.repeat(score) + '☆'.repeat(TOTAL_QUESTIONS - score);
+            }
+
+            // ----- GAME OVER -----
+            function showGameOver() {
+                for (let b of optBtns) b.disabled = true;
+                nextBtn.disabled = true;
+                const stars = '⭐'.repeat(score);
+                let msg = '';
+                if (score === TOTAL_QUESTIONS) msg = `🎉 PERFECT! ${stars} ${TOTAL_QUESTIONS} STARS! 🌟 You're a time master!`;
+                else if (score >= 8) msg = `👏 Great job! ${stars} You got ${score}/10!`;
+                else if (score >= 6) msg = `💪 Good effort! ${stars} You got ${score}/10. Keep practicing!`;
+                else msg = `📚 Keep learning! ${stars} You got ${score}/10. Practice makes perfect!`;
+
+                feedbackArea.className = 'feedback complete';
+                feedbackArea.innerHTML = `<div class="game-over-box"><strong>🏁 GAME OVER!</strong><br>${msg}</div>`;
+                updateStars();
+            }
+
+            // ----- CHECK ANSWER -----
+            function handleOptionClick(e) {
+                if (isAnswered) return;
+                const btn = e.currentTarget;
+                const val = btn.dataset.value;
+                const q = questions[currentQuestion];
+                const correct = val === q.correct;
+
+                isAnswered = true;
+                for (let b of optBtns) b.disabled = true;
+
+                if (correct) {
+                    score++;
+                    scoreCounter.textContent = score;
+                    btn.classList.add('correct');
+                    feedbackArea.className = 'feedback correct';
+                    feedbackArea.innerHTML = `✅ Perfect! 🎉 The time is ${q.correct}! 🌟`;
+                } else {
+                    btn.classList.add('wrong');
+                    for (let b of optBtns) {
+                        if (b.dataset.value === q.correct) {
+                            b.classList.add('correct');
+                        }
+                    }
+                    feedbackArea.className = 'feedback wrong';
+                    feedbackArea.innerHTML = `❌ Oops! The correct time was ${q.correct}. 💪`;
+                }
+
+                updateStars();
+                nextBtn.disabled = false;
+                if (currentQuestion === TOTAL_QUESTIONS - 1) {
+                    setTimeout(showGameOver, 1000);
+                }
+            }
+
+            // ----- NEXT -----
+            function nextQuestion() {
+                if (currentQuestion < TOTAL_QUESTIONS - 1) {
+                    currentQuestion++;
+                    renderQuestion();
+                } else {
+                    showGameOver();
+                }
+            }
+
+            // ----- RESET -----
+            function resetGame() {
+                applyRandomTheme();
+                currentQuestion = 0;
+                score = 0;
+                isAnswered = false;
+                generateAllQuestions();
+                renderQuestion();
+                updateStars();
+                feedbackArea.className = 'feedback';
+                feedbackArea.innerHTML = '🔄 New game started! Read the clock! 🍀';
+                nextBtn.disabled = true;
+            }
+
+            // ----- EVENTS -----
+            for (let b of optBtns) b.addEventListener('click', handleOptionClick);
+            nextBtn.addEventListener('click', nextQuestion);
+            resetBtn.addEventListener('click', resetGame);
+
+            // ----- INIT -----
+            applyRandomTheme();
+            generateAllQuestions();
+            renderQuestion();
+            updateStars();
+        })();
+    </script>
+</body>
+</html>
